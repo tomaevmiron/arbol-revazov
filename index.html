@@ -562,17 +562,22 @@ const cName = card.querySelector('.c-name'), cRole = card.querySelector('.c-role
 const chain = id => { const out = []; let n = byId[id]; while (n) { out.unshift(n); n = byId[n.par]; } return out; };
 function focus(pid) {
   const node = N.find(n => n.p.includes(pid));
-  const ch = chain(node.id), ids = new Set(ch.map(n => n.id));
+  // quien entra en la familia por matrimonio no hereda la línea de sangre de su pareja
+  const inLaw = node.par && node.p.indexOf(pid) === 1;
+  const ch = inLaw ? [node] : chain(node.id), ids = new Set(ch.map(n => n.id));
   svg.classList.add('focus');
   svg.querySelectorAll('.node').forEach(g => g.classList.toggle('on', ids.has(g.dataset.id)));
-  svg.querySelectorAll('.br').forEach(g => g.classList.toggle('on', !!g.dataset.b && ids.has(g.dataset.b)));
+  svg.querySelectorAll('.br').forEach(g => g.classList.toggle('on', !inLaw && !!g.dataset.b && ids.has(g.dataset.b)));
   svg.querySelectorAll('.person').forEach(g => g.classList.toggle('me', g.dataset.p === pid));
   const [nm, sn, role] = P[pid];
   cName.textContent = nm + ' ' + sn;
   cRole.textContent = role;
-  const line = ch.map(n => P[n.p[0]][0]);
-  if (node.p.indexOf(pid) === 1) line.push('♥ ' + nm);
-  cLine.textContent = line.join(' → ');
+  if (inLaw) cLine.textContent = 'в семье Ревазовых по браку';
+  else {
+    const line = ch.map(n => P[n.p[0]][0]);
+    if (node.p.indexOf(pid) === 1) line.push('♥ ' + nm);
+    cLine.textContent = line.join(' → ');
+  }
 }
 function clear() {
   svg.classList.remove('focus');
