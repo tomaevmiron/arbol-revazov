@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Род Ревазовых</title>
+<title>Реуазты мыггаг</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kurale&family=Ruslan+Display&display=swap" rel="stylesheet">
@@ -74,9 +74,9 @@
 </style>
 </head>
 <body>
-<h1>Родословное древо Ревазовых</h1>
+<h1>Реуазты мыггаг</h1>
 <div class="wrap">
-<svg id="tree" viewBox="0 0 1600 1120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Родословное древо Ревазовых">
+<svg id="tree" viewBox="0 0 1600 1120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Реуазты мыггаг">
   <defs>
     <filter id="grain" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="4"/>
@@ -112,7 +112,7 @@
 </svg>
 </div>
 <aside id="card" aria-live="polite">
-  <div class="c-name">Род Ревазовых</div>
+  <div class="c-name">Реуазты мыггаг</div>
   <div class="c-role">Наведите на имя, чтобы увидеть линию рода.</div>
   <div class="c-line"></div>
 </aside>
@@ -136,25 +136,25 @@ const pts2d = a => a.map(p => f(p[0]) + ',' + f(p[1])).join(' ');
 
 /* ───── Datos de la familia ───── */
 const P = {
-  gappo:['Гаппо','Ревазов','родоначальник рода'],
-  dofka:['Дофка','Томаева','жена Гаппо'],
-  yuri:['Юрий','Ревазов','сын Гаппо и Дофки'],
+  gappo:['Гаппо','Реуазтæй','родоначальник рода'],
+  dofka:['Дофка','Томæтæй','жена Гаппо'],
+  yuri:['Юрий','Реуазтæй','сын Гаппо и Дофки'],
   lidia:['Лидия','Цидаева','жена Юрия'],
-  anatoly:['Анатолий','Ревазов','старший сын Юрия и Лидии'],
-  rada:['Рада','Ревазова','жена Анатолия'],
-  zhorik:['Жорик','Ревазов','младший сын Юрия и Лидии'],
-  zhanna:['Жанна','Ревазова','жена Жорика'],
-  karina:['Карина','Ревазова','дочь Анатолия и Рады'],
-  khetag:['Хетаг','Томаев','муж Карины'],
-  vadim:['Вадим','Ревазов','сын Анатолия и Рады'],
+  anatoly:['Анатолий','Реуазтæй','старший сын Юрия и Лидии'],
+  rada:['Рада','Реуазтæй','жена Анатолия'],
+  zhorik:['Жорик','Реуазтæй','младший сын Юрия и Лидии'],
+  zhanna:['Жанна','Реуазтæй','жена Жорика'],
+  karina:['Карина','Реуазтæй','дочь Анатолия и Рады'],
+  khetag:['Хетаг','Томайтæй','муж Карины'],
+  vadim:['Вадим','Реуазтæй','сын Анатолия и Рады'],
   svetlana:['Светлана','Цой','жена Вадима'],
-  alanR:['Алан','Ревазов','сын Жорика и Жанны'],
-  alana:['Алана','Ревазова','дочь Жорика и Жанны'],
-  miron:['Мирон','Томаев','сын Карины и Хетага'],
-  luiza:['Луиза','Томаева','дочь Карины и Хетага'],
-  anatT:['Анатолий','Томаев','сын Карины и Хетага'],
-  alanT:['Алан','Томаев','сын Карины и Хетага'],
-  arsamag:['Арсамаг','Ревазов','сын Вадима'],
+  alanR:['Алан','Реуазтæй','сын Жорика и Жанны'],
+  alana:['Алана','Реуазтæй','дочь Жорика и Жанны'],
+  miron:['Мирон','Томайтæй','сын Карины и Хетага'],
+  luiza:['Луиза','Томайтæй','дочь Карины и Хетага'],
+  anatT:['Анатолий','Томайтæй','сын Карины и Хетага'],
+  alanT:['Алан','Томайтæй','сын Карины и Хетага'],
+  arsamag:['Арсамаг','Реуазтæй','сын Вадима'],
 };
 const N = [
   {id:'n1', p:['gappo','dofka'],   x:800,  y:818, par:null, s:1.12},
@@ -530,7 +530,7 @@ N.forEach(n => {
   }
   el('text', {x: cx, y: cy - 14, class: 'small', 'font-size': 46, 'font-family': 'Ruslan Display'}, g).textContent = 'Р';
   el('path', {d: `M${cx-60},${cy+4} q30,-8 60,0 q30,8 60,0`, class: 'ink-line', 'stroke-width': 1}, g);
-  el('text', {x: cx, y: cy + 30, class: 'small', 'font-size': 17}, g).textContent = 'пять поколений';
+  el('text', {x: cx, y: cy + 30, class: 'small', 'font-size': 17}, g).textContent = 'фондз фæлтæры';
   el('text', {x: cx, y: cy + 52, class: 'small', 'font-size': 15, fill: '#6b4a2c'}, g).textContent = '2026';
 })();
 
@@ -553,7 +553,7 @@ N.forEach(n => {
   el('path', {id: 'titlePath', d: 'M500,1054 C660,1034 940,1034 1100,1054', fill: 'none'}, g);
   const t = el('text', {class: 'title', 'text-anchor': 'middle'}, g);
   const tp = el('textPath', {href: '#titlePath', startOffset: '50%'}, t);
-  tp.textContent = 'Род Ревазовых';
+  tp.textContent = 'Реуазты мыггаг';
 })();
 
 /* ───── Interacción ───── */
@@ -572,7 +572,7 @@ function focus(pid) {
   const [nm, sn, role] = P[pid];
   cName.textContent = nm + ' ' + sn;
   cRole.textContent = role;
-  if (inLaw) cLine.textContent = 'в семье Ревазовых по браку';
+  if (inLaw) cLine.textContent = 'в семье Реуазты по браку';
   else {
     const line = ch.map(n => P[n.p[0]][0]);
     if (node.p.indexOf(pid) === 1) line.push('♥ ' + nm);
@@ -582,7 +582,7 @@ function focus(pid) {
 function clear() {
   svg.classList.remove('focus');
   svg.querySelectorAll('.on,.me').forEach(g => g.classList.remove('on', 'me'));
-  cName.textContent = 'Род Ревазовых';
+  cName.textContent = 'Реуазты мыггаг';
   cRole.textContent = 'Наведите на имя, чтобы увидеть линию рода.';
   cLine.textContent = '';
 }
