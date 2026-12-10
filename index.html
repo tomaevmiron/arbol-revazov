@@ -44,6 +44,7 @@
   .rib{fill:var(--paper-hi);stroke:var(--ink);stroke-width:1.1}
   .nm{font-family:'Kurale',serif;font-size:16px;fill:var(--ink);text-anchor:middle}
   .sn{font-family:'Kurale',serif;font-size:12px;fill:var(--ink-soft);text-anchor:middle;letter-spacing:.05em}
+  .rl{font-family:'Kurale',serif;font-size:11.5px;fill:var(--blood);text-anchor:middle;letter-spacing:.04em}
   .knot{fill:none;stroke:var(--ink);stroke-width:1.6}
   .roman{font-family:'Ruslan Display',serif;font-size:24px;fill:#7b5634;text-anchor:middle}
   .title{font-family:'Ruslan Display',serif;font-size:50px;fill:var(--ink);letter-spacing:.04em}
@@ -136,25 +137,25 @@ const pts2d = a => a.map(p => f(p[0]) + ',' + f(p[1])).join(' ');
 
 /* ───── Datos de la familia ───── */
 const P = {
-  gappo:['Гаппо','Реуазтæй','родоначальник рода'],
-  dofka:['Дофка','Томæтæй','жена Гаппо'],
-  yuri:['Юрий','Реуазтæй','сын Гаппо и Дофки'],
-  lidia:['Лидия','Цидаева','жена Юрия'],
-  anatoly:['Анатолий','Реуазтæй','старший сын Юрия и Лидии'],
-  rada:['Рада','Реуазтæй','жена Анатолия'],
-  zhorik:['Жорик','Реуазтæй','младший сын Юрия и Лидии'],
-  zhanna:['Жанна','Реуазтæй','жена Жорика'],
-  karina:['Карина','Реуазтæй','дочь Анатолия и Рады'],
-  khetag:['Хетаг','Томайтæй','муж Карины'],
-  vadim:['Вадим','Реуазтæй','сын Анатолия и Рады'],
-  svetlana:['Светлана','Цой','жена Вадима'],
-  alanR:['Алан','Реуазтæй','сын Жорика и Жанны'],
-  alana:['Алана','Реуазтæй','дочь Жорика и Жанны'],
-  miron:['Мирон','Томайтæй','сын Карины и Хетага'],
-  luiza:['Луиза','Томайтæй','дочь Карины и Хетага'],
-  anatT:['Анатолий','Томайтæй','сын Карины и Хетага'],
-  alanT:['Алан','Томайтæй','сын Карины и Хетага'],
-  arsamag:['Арсамаг','Реуазтæй','сын Вадима'],
+  gappo:['Гаппо','Реуазтæй','родоначальник рода','лæг'],
+  dofka:['Дофка','Томæтæй','жена Гаппо','ус'],
+  yuri:['Юрий','Реуазтæй','сын Гаппо и Дофки','фырт'],
+  lidia:['Лидия','Цыдæйты','жена Юрия','ус'],
+  anatoly:['Анатолий','Реуазтæй','старший сын Юрия и Лидии','хистæр фырт'],
+  rada:['Рада','Реуазтæй','жена Анатолия','ус'],
+  zhorik:['Жорик','Реуазтæй','младший сын Юрия и Лидии','кæстæр фырт'],
+  zhanna:['Жанна','Реуазтæй','жена Жорика','ус'],
+  karina:['Карина','Реуазтæй','дочь Анатолия и Рады','чызг'],
+  khetag:['Хетаг','Томайтæй','муж Карины','лæг'],
+  vadim:['Вадим','Реуазтæй','сын Анатолия и Рады','фырт'],
+  svetlana:['Светлана','Цой','жена Вадима','ус'],
+  alanR:['Алан','Реуазтæй','сын Жорика и Жанны','фырт'],
+  alana:['Алана','Реуазтæй','дочь Жорика и Жанны','чызг'],
+  miron:['Мирон','Томайтæй','сын Карины и Хетага','фырт'],
+  luiza:['Луиза','Томайтæй','дочь Карины и Хетага','чызг'],
+  anatT:['Анатолий','Томайтæй','сын Карины и Хетага','фырт'],
+  alanT:['Алан','Томайтæй','сын Карины и Хетага','фырт'],
+  arsamag:['Арсамаг','Реуазтæй','сын Вадима','фырт'],
 };
 const N = [
   {id:'n1', p:['gappo','dofka'],   x:800,  y:818, par:null, s:1.12},
@@ -466,7 +467,7 @@ N.forEach(n => {
 gBranches.insertBefore(trunk.g, gBranches.children[5] || null);
 
 /* ───── Hojas ───── */
-const nodeBoxes = N.map(n => ({x: n.x, y: n.y + 20, rw: n.p.length > 1 ? 125 : 62, rh: 95}));
+const nodeBoxes = N.map(n => ({x: n.x, y: n.y + 20, rw: n.p.length > 1 ? 125 : 62, rh: 105}));
 const nearNode = (x, y) => nodeBoxes.some(b => Math.abs(x - b.x) < b.rw && Math.abs(y - b.y) < b.rh);
 leafAnchors.forEach(([c, count]) => {
   for (let i = 0; i < count; i++) {
@@ -494,10 +495,12 @@ function medal(parent, cx, cy, pid, s) {
   el('ellipse', {cx, cy, rx, ry, class: 'm-in'}, g);
   el('ellipse', {cx, cy, rx: rx - 6, ry: ry - 6, class: 'm-face'}, g);
   el('text', {x: cx, y: cy, class: 'ini', 'font-size': f(24 * s)}, g).textContent = nm[0] + sn[0];
-  const W = 100, ty = cy + ry + 12;
-  el('path', {class: 'rib', d: `M${cx-W/2},${ty} Q${cx},${ty-5} ${cx+W/2},${ty} L${cx+W/2-7},${ty+19} L${cx+W/2},${ty+38} Q${cx},${ty+33} ${cx-W/2},${ty+38} L${cx-W/2+7},${ty+19}Z`}, g);
+  const W = 100, ty = cy + ry + 12, H = 50;
+  el('path', {class: 'rib', d: `M${cx-W/2},${ty} Q${cx},${ty-5} ${cx+W/2},${ty} L${cx+W/2-7},${ty+H/2} L${cx+W/2},${ty+H} Q${cx},${ty+H-5} ${cx-W/2},${ty+H} L${cx-W/2+7},${ty+H/2}Z`}, g);
   el('text', {x: cx, y: ty + 17, class: 'nm'}, g).textContent = nm;
   el('text', {x: cx, y: ty + 31, class: 'sn'}, g).textContent = sn;
+  el('path', {d: `M${cx-18},${ty+35.5} L${cx+18},${ty+35.5}`, class: 'ink-line', 'stroke-width': .5, opacity: .6}, g);
+  el('text', {x: cx, y: ty + 45, class: 'rl'}, g).textContent = P[pid][3];
   const title = el('title', {}, g); title.textContent = `${nm} ${sn} — ${P[pid][2]}`;
   return g;
 }
