@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "arbol-revazov",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8793", "--directory", "C:/Users/miron/Documents/CLAUDE WEBS/arbol-revazov"],
+      "port": 8793
+    }
+  ]
+}
