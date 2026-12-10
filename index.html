@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Реуазты мыггаг</title>
+<title>Род Ревазовых</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kurale&family=Ruslan+Display&display=swap" rel="stylesheet">
@@ -67,6 +67,9 @@
   }
   #card .c-name{font-family:'Ruslan Display',serif;font-size:21px;margin-bottom:2px}
   #card .c-role{color:var(--ink-soft)}
+  #card .lang{margin-top:10px;display:flex;gap:6px;justify-content:center}
+  #card .lang button{font:inherit;font-size:14px;padding:3px 12px;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:0}
+  #card .lang button.on{background:var(--ink);color:var(--paper-hi)}
   #card .c-line{margin-top:6px;color:var(--blood)}
   @media print{
     body{background:none}#card{display:none}
@@ -75,9 +78,9 @@
 </style>
 </head>
 <body>
-<h1>Реуазты мыггаг</h1>
+<h1>Род Ревазовых</h1>
 <div class="wrap">
-<svg id="tree" viewBox="0 0 1600 1120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Реуазты мыггаг">
+<svg id="tree" viewBox="0 0 1600 1120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Род Ревазовых">
   <defs>
     <filter id="grain" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="4"/>
@@ -113,9 +116,12 @@
 </svg>
 </div>
 <aside id="card" aria-live="polite">
-  <div class="c-name">Реуазты мыггаг</div>
+  <div class="c-name">Род Ревазовых</div>
   <div class="c-role">Наведите на имя, чтобы увидеть линию рода.</div>
   <div class="c-line"></div>
+  <div class="lang" role="group" aria-label="Язык / Æвзаг">
+    <button type="button" data-l="ru">Русский</button><button type="button" data-l="os">Ирон</button>
+  </div>
 </aside>
 
 <script>
@@ -157,6 +163,21 @@ const P = {
   alanT:['Алан','Томайтæй','сын Карины и Хетага','фырт'],
   arsamag:['Арсамаг','Реуазтæй','сын Вадима','фырт'],
 };
+const RU = {
+  gappo:['Ревазов','муж'], dofka:['Томаева','жена'], yuri:['Ревазов','сын'], lidia:['Цидаева','жена'],
+  anatoly:['Ревазов','старший сын'], rada:['Ревазова','жена'], zhorik:['Ревазов','младший сын'], zhanna:['Ревазова','жена'],
+  karina:['Ревазова','дочь'], khetag:['Томаев','муж'], vadim:['Ревазов','сын'], svetlana:['Цой','жена'],
+  alanR:['Ревазов','сын'], alana:['Ревазова','дочь'], miron:['Томаев','сын'], luiza:['Томаева','дочь'],
+  anatT:['Томаев','сын'], alanT:['Томаев','сын'], arsamag:['Ревазов','сын'],
+};
+const STR = {
+  title: {ru: 'Род Ревазовых', os: 'Реуазты мыггаг'},
+  gens:  {ru: 'пять поколений', os: 'фондз фæлтæры'},
+  inlaw: {ru: 'в семье Ревазовых по браку', os: 'в семье Реуазты по браку'},
+};
+let LANG = new URLSearchParams(location.search).get('lang') === 'os' ? 'os' : 'ru';
+const SN = pid => LANG === 'ru' ? RU[pid][0] : P[pid][1];
+const RL = pid => LANG === 'ru' ? RU[pid][1] : P[pid][3];
 const N = [
   {id:'n1', p:['gappo','dofka'],   x:800,  y:818, par:null, s:1.12},
   {id:'n2', p:['yuri','lidia'],    x:800,  y:632, par:'n1', s:1.12},
@@ -494,14 +515,14 @@ function medal(parent, cx, cy, pid, s) {
   }
   el('ellipse', {cx, cy, rx, ry, class: 'm-in'}, g);
   el('ellipse', {cx, cy, rx: rx - 6, ry: ry - 6, class: 'm-face'}, g);
-  el('text', {x: cx, y: cy, class: 'ini', 'font-size': f(24 * s)}, g).textContent = nm[0] + sn[0];
+  el('text', {x: cx, y: cy, class: 'ini', 'font-size': f(24 * s), 'data-ini': pid}, g);
   const W = 100, ty = cy + ry + 12, H = 50;
   el('path', {class: 'rib', d: `M${cx-W/2},${ty} Q${cx},${ty-5} ${cx+W/2},${ty} L${cx+W/2-7},${ty+H/2} L${cx+W/2},${ty+H} Q${cx},${ty+H-5} ${cx-W/2},${ty+H} L${cx-W/2+7},${ty+H/2}Z`}, g);
   el('text', {x: cx, y: ty + 17, class: 'nm'}, g).textContent = nm;
-  el('text', {x: cx, y: ty + 31, class: 'sn'}, g).textContent = sn;
+  el('text', {x: cx, y: ty + 31, class: 'sn', 'data-sn': pid}, g);
   el('path', {d: `M${cx-18},${ty+35.5} L${cx+18},${ty+35.5}`, class: 'ink-line', 'stroke-width': .5, opacity: .6}, g);
-  el('text', {x: cx, y: ty + 45, class: 'rl'}, g).textContent = P[pid][3];
-  const title = el('title', {}, g); title.textContent = `${nm} ${sn} — ${P[pid][2]}`;
+  el('text', {x: cx, y: ty + 45, class: 'rl', 'data-rl': pid}, g);
+  el('title', {'data-tt': pid}, g);
   return g;
 }
 N.forEach(n => {
@@ -533,7 +554,7 @@ N.forEach(n => {
   }
   el('text', {x: cx, y: cy - 14, class: 'small', 'font-size': 46, 'font-family': 'Ruslan Display'}, g).textContent = 'Р';
   el('path', {d: `M${cx-60},${cy+4} q30,-8 60,0 q30,8 60,0`, class: 'ink-line', 'stroke-width': 1}, g);
-  el('text', {x: cx, y: cy + 30, class: 'small', 'font-size': 17}, g).textContent = 'фондз фæлтæры';
+  el('text', {x: cx, y: cy + 30, class: 'small', 'font-size': 17, 'data-k': 'gens'}, g);
   el('text', {x: cx, y: cy + 52, class: 'small', 'font-size': 15, fill: '#6b4a2c'}, g).textContent = '2026';
 })();
 
@@ -556,7 +577,7 @@ N.forEach(n => {
   el('path', {id: 'titlePath', d: 'M500,1054 C660,1034 940,1034 1100,1054', fill: 'none'}, g);
   const t = el('text', {class: 'title', 'text-anchor': 'middle'}, g);
   const tp = el('textPath', {href: '#titlePath', startOffset: '50%'}, t);
-  tp.textContent = 'Реуазты мыггаг';
+  tp.dataset.k = 'title';
 })();
 
 /* ───── Interacción ───── */
@@ -572,10 +593,10 @@ function focus(pid) {
   svg.querySelectorAll('.node').forEach(g => g.classList.toggle('on', ids.has(g.dataset.id)));
   svg.querySelectorAll('.br').forEach(g => g.classList.toggle('on', !inLaw && !!g.dataset.b && ids.has(g.dataset.b)));
   svg.querySelectorAll('.person').forEach(g => g.classList.toggle('me', g.dataset.p === pid));
-  const [nm, sn, role] = P[pid];
-  cName.textContent = nm + ' ' + sn;
+  const [nm, , role] = P[pid];
+  cName.textContent = nm + ' ' + SN(pid);
   cRole.textContent = role;
-  if (inLaw) cLine.textContent = 'в семье Реуазты по браку';
+  if (inLaw) cLine.textContent = STR.inlaw[LANG];
   else {
     const line = ch.map(n => P[n.p[0]][0]);
     if (node.p.indexOf(pid) === 1) line.push('♥ ' + nm);
@@ -585,7 +606,7 @@ function focus(pid) {
 function clear() {
   svg.classList.remove('focus');
   svg.querySelectorAll('.on,.me').forEach(g => g.classList.remove('on', 'me'));
-  cName.textContent = 'Реуазты мыггаг';
+  cName.textContent = STR.title[LANG];
   cRole.textContent = 'Наведите на имя, чтобы увидеть линию рода.';
   cLine.textContent = '';
 }
@@ -596,6 +617,26 @@ svg.querySelectorAll('.person').forEach(g => {
 });
 gNodes.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') clear(); });
 svg.addEventListener('click', clear);
+
+/* ───── Idioma: ruso / osetio ───── */
+function applyLang(l) {
+  LANG = l;
+  document.documentElement.lang = l;
+  svg.querySelectorAll('[data-k]').forEach(e => e.textContent = STR[e.dataset.k][l]);
+  svg.querySelectorAll('[data-sn]').forEach(e => e.textContent = SN(e.dataset.sn));
+  svg.querySelectorAll('[data-rl]').forEach(e => e.textContent = RL(e.dataset.rl));
+  svg.querySelectorAll('[data-ini]').forEach(e => e.textContent = P[e.dataset.ini][0][0] + SN(e.dataset.ini)[0]);
+  svg.querySelectorAll('[data-tt]').forEach(e => { const id = e.dataset.tt; e.textContent = `${P[id][0]} ${SN(id)} — ${RL(id)}`; });
+  document.title = STR.title[l];
+  document.querySelector('h1').textContent = STR.title[l];
+  svg.setAttribute('aria-label', STR.title[l]);
+  card.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  const u = new URL(location.href); if (l === 'ru') u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
+  history.replaceState(null, '', u);
+  clear();
+}
+card.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.l)));
+applyLang(LANG);
 })();
 </script>
 </body>
